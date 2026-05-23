@@ -1,0 +1,17 @@
+services:
+  database:
+    image: postgres:14.23-alpine3.23
+    container_name: postgres
+    restart: always
+    ports:
+      - "5434:5432"
+    volumes:
+      - hospital_pg_data_1:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d
+    environment:
+      POSTGRES_USER: hospital
+      POSTGRES_PASSWORD: 1234
+
+volumes:
+  hospital_pg_data_1:
+      
